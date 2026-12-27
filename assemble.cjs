@@ -1,0 +1,15 @@
+const fs=require("node:fs"),path=require("node:path");
+process.chdir(__dirname);
+const read=f=>fs.readFileSync(f,'utf8');
+const data=(f,type)=>'data:'+type+';base64,'+fs.readFileSync(f).toString('base64');
+const imgs=['original/portrait.webp','original/art.webp','site/cover-portrait.webp','site/cover-landscape.webp'].map(p=>data(p,'image/webp'));
+const swash=read('original/index.html').match(/<svg viewBox="0 0 250 40".*?<\/svg>/)[0].replaceAll('currentColor','#ae641d').replace('<svg ','<svg width="500" height="80" ');
+imgs.push('data:image/svg+xml;base64,'+Buffer.from(swash).toString('base64'));
+const fonts=['moul','khmer','serif','grace'];
+const faces=fonts.map(f=>'@font-face{font-family:'+(f==='serif'?'Cormorant':f)+';src:url('+data('original/'+f+'.woff2','font/woff2')+') format("woff2")}').join('\n');
+const licenses=fonts.map(f=>read('original/license-'+f+'.txt')).join('\n').replaceAll('--','- -');
+let html=read('studio.html').replace('/*FONTS*/',()=>faces).replace('/*LOGIC*/',()=>read('studio.js')).replace('"ASSETS"',()=>JSON.stringify(imgs)).replace('<!--FONT-LICENSES-->',()=>'<!--'+licenses+'-->');
+html=html.replace('/*GUESTS*/',()=>read('batch.js')).replace('/*WEBBASE*/',()=>require('./webbase.cjs')+'\n'+read('share-fields.js')).replace('/*WEBLOGIC*/',()=>read('web.js'));
+html=html.replace('/*SHARE*/',()=>read('publish-ui.js').replace('@@CAPABILITY@@',()=>read('publisher-local.key'))+'\n'+read('links.js')+'\n'+read('letter-editor.js'));
+html=html.replace('/*LETTERSTYLE*/',()=>read('letter-editor.css'));
+fs.writeFileSync('studio-next.html',html);

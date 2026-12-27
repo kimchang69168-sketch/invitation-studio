@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm');
+process.chdir(__dirname);
+fs.mkdirSync('site',{recursive:true});
+for(const name of ['portrait.webp','art.webp'])fs.copyFileSync('original/'+name,'site/'+name);
+const read=n=>fs.readFileSync(n,'utf8');
+const base=require('./webbase.cjs'),web=read('web.js');
+const only=(s,a,b)=>{if(!s.includes(a)||!s.includes(b))throw Error(a);return s.slice(s.indexOf(a),s.indexOf(b))};
+const setup=base+'\n'+read('share-fields.js')+'\n'+only(read('studio.js'),'const original=','const initial=');
+const {webTemplate,siteWords,original}=vm.runInNewContext(setup+'\n;({webTemplate,siteWords,original:Object.fromEntries(shareFields.map(k=>[k,original[k]]))})');
+const logic='const siteWords='+JSON.stringify(siteWords)+',original='+JSON.stringify(original)+';\n'+only(web,'const monthsKM','const latinDigits')+only(web,'const safeMap','function renderWebsite')+'\n'+read('share-fields.js')+'\n'+read('decorate.js')+'\n'+read('receiver.js')+'\n'+read('fit-guest.js');
+const meta='<meta property="og:title" content="ឈុន ទីឡុង និង ឆេង លីហួង"><meta property="og:description" content="សិរីមង្គលអាពាហ៍ពិពាហ៍ · ១៧ មករា ២០២៧ វេលាម៉ោង៥ល្ងាច"><meta property="og:image" content="https://tilong-lyhoung-2027.vercel.app/khmer-invitation-5pm.png"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">';
+const page=webTemplate.slice(0,webTemplate.indexOf('<script id="content"')).replace('<title>Wedding invitation</title>',meta+'<title>ឈុន ទីឡុង និង ឆេង លីហួង</title>').replaceAll('@@PORTRAIT@@','portrait.webp').replaceAll('@@WIDE@@','art.webp').replace(/@@[A-Z]+@@/g,'')+'<script>\n'+logic+'\n</script></body></html>';
+if(page.includes('@@')||page.includes('open-invitation-editor')||page.includes('id="content"'))throw Error('Public build error');
+fs.writeFileSync('site/index.html',page);
+fs.writeFileSync('site/vercel.json',JSON.stringify({framework:null,headers:[{source:'/(.*)',headers:[{key:'X-Robots-Tag',value:'noindex, nofollow, noarchive'},{key:'Referrer-Policy',value:'no-referrer'},{key:'X-Content-Type-Options',value:'nosniff'},{key:'Content-Security-Policy',value:"default-src 'none'; img-src 'self' data:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"}]}],rewrites:[{source:'/km',destination:'/index.html'}]}));
+console.log('Guest site',Buffer.byteLength(page));

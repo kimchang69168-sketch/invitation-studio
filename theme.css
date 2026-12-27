@@ -1,0 +1,48 @@
+body{background:var(--paper,#fff6e1)}
+body:not([data-view=cover]) #editSite{position:fixed;bottom:14px;left:14px;z-index:4}
+#mapPicture{display:block;width:auto;max-width:100%;height:auto;max-height:min(65svh,640px);object-fit:contain;border-radius:12px;box-shadow:0 0 0 1px #b29a743f,0 6px 22px #56321a14}
+#mapPicture[hidden]{display:none}
+#map,.invitation,.cover{min-width:0;overflow-wrap:anywhere}
+.letter,.thanks p,.ceremony p,[data-word=details],.address{white-space:pre-line}
+html[lang] .invitation .parents{grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}
+html[lang] .invitation .parents p{white-space:normal;overflow-wrap:anywhere}
+html[lang] .invitation .pair>div{white-space:normal;min-width:0;overflow-wrap:anywhere}
+html[lang] .invitation .pair .join{white-space:normal;font-family:inherit}
+html[lang=km] .invitation .pair .join{font:400 .68em/1.8 var(--kh)}
+html[lang=en] .invitation .pair small{font:600 1rem/1.6 var(--serif)}
+html[lang] .invitation .pair.long-pair{flex-direction:column;gap:.1em}
+.letter,.address,.ceremony,.actions,.parents,h2,.thanks,.action,.pair,.names,.eyebrow,.date{max-width:100%}
+.letter{max-width:min(100%,44rem);text-transform:none}
+.letter,.ceremony,.address,.thanks{font-size:calc(1.05rem * var(--letter-scale,1))}
+html[lang] .invitation :is(.letter,.ceremony),html[lang] .thanks{font-size:calc(clamp(.85rem,3.65vw,1.08rem) * var(--letter-scale,1))}
+.amp span{white-space:nowrap}
+#map .thanks .icon,.ceremony svg,.amp{color:var(--gold)}
+#map .thanks,#map .route,.date,.letter,.address,.ceremony{color:var(--ink)}
+.eyebrow,.salute span,html[lang] .ceremony strong{color:var(--brown)}
+.salute span,.back,.languages,.outline{background:var(--paper);color:var(--brown)}
+.salute span::before,.salute span::after,.gem{background:var(--gold)}
+.salute{border-color:var(--gold);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--gold);background:color-mix(in srgb,var(--paper) 60%,transparent)}
+.primary,.languages button[aria-pressed=true]{background:var(--button);color:var(--button-ink);border-color:var(--button)}
+.languages,.outline,.back{border-color:var(--gold)}
+[data-shape=soft] .action{border-radius:12px}
+[data-shape=square] .action{border-radius:2px}
+[data-guest=simple] .salute{border-color:transparent;box-shadow:none;background:none}
+[data-guest=simple] .salute span{background:none}
+[data-theme=rose] .sheet:before{filter:hue-rotate(-36deg) saturate(.83)}
+[data-theme=jade] .sheet:before{filter:hue-rotate(94deg) saturate(.53)}
+[data-theme=lilac] .sheet:before{filter:hue-rotate(238deg) saturate(.64)}
+html:is([data-theme=linen],[data-theme=photo]) body .sheet:before{inset:0;border:0;border-image:none;background:var(--paper);filter:none}
+html[data-theme=photo] body .sheet:before{background:var(--picture) center / cover no-repeat;opacity:calc(1 - var(--wash))}
+html[data-theme=linen] .sheet:after{content:'';position:absolute;inset:13px;box-shadow:0 0 0 4px var(--paper),0 0 0 5px var(--gold);border:1px solid var(--gold);border-radius:26px;pointer-events:none}
+html:is([data-theme=linen],[data-theme=photo]) body:not([data-view=cover]) main{padding-block:6.2rem 4rem}
+html[data-theme=linen] header{inset-inline:2rem;top:2rem}
+html[data-type=book]{--display:NotoKhmer,serif;--calligraphy:Cormorant,NotoKhmer,serif}
+html[data-type=formal]{--display:Moul,NotoKhmer,serif;--calligraphy:Cormorant,NotoKhmer,serif}
+html[data-type=script]{--display:Grace,NotoKhmer,serif;--calligraphy:Grace,NotoKhmer,serif}
+html[data-type=book] body,html[data-type=formal] body{font-family:Cormorant,NotoKhmer,serif}
+html[data-type=book][lang=en] .names,html[data-type=formal][lang=en] .names{font-size:clamp(2rem,min(9vw,9svh),6.5rem)}
+html[data-guestfont=display] .salute b{font-family:Moul,Cormorant,NotoKhmer,serif}
+html[data-guestfont=serif] .salute b{font-family:NotoKhmer,Cormorant,serif}
+html[data-guestfont=script] .salute b{font-family:Grace,NotoKhmer,serif}
+@media(max-width:420px){html[data-theme=linen] header{inset-inline:1.25rem}html[data-theme=linen] .languages button{min-width:2.98rem;padding-inline:.43rem}}
+

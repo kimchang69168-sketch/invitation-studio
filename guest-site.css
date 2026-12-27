@@ -1,0 +1,30 @@
+#editSite{display:inline-flex;align-items:center;gap:.4rem;border:1px solid #ca9b63;background:#fffaefee;color:var(--brown);height:2.75rem;padding:0 1.1rem;border-radius:5rem;font:600 1.1rem/1 var(--serif);box-shadow:0 2px 12px #74492218}
+#editSite:hover{background:#fff3dc}
+#editSite svg{width:1rem}
+.salute{position:relative;display:grid;align-items:center;justify-items:center;width:min(68vw,31rem);margin:clamp(.9rem,1.6svh,1.35rem) 0 .25rem;padding:1.05em 1.15em .54em;border:1.6px solid #b97927;border-radius:12px;box-shadow:0 0 0 3px #fff8e8,0 0 0 4px #d5a051;background:#fffaf07a;color:var(--brown);font:600 clamp(1rem,2.2svh,1.4rem)/1.35 var(--serif)}
+.salute span{display:flex;align-items:center;justify-content:center;position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:91%;padding:0 .82em;color:#874816;gap:.7em;background:#fff7e6;border-radius:9px;overflow-wrap:anywhere}
+.salute span:empty{display:none}
+.salute span::before,.salute span::after{content:'';flex:none;width:.35em;height:.35em;transform:rotate(45deg);background:#bd802c}
+.salute{grid-template-columns:minmax(0,1fr);-webkit-text-size-adjust:100%;text-size-adjust:100%;font-synthesis:none;flex:none}
+.salute span{white-space:nowrap;overflow-wrap:normal;max-width:none;transform:translate(-50%,-50%) scale(var(--fit,1));font-size:clamp(1rem,3.9vw,1.28rem)}
+html[lang=km] .salute span{font:400 clamp(.9rem,3.9vw,1.2rem)/1.65 var(--display)}
+.guest-line{display:flex;justify-content:center;align-items:center;width:100%;min-width:0;overflow:hidden}
+.salute b{flex:none;display:block;width:max-content;max-width:none;white-space:nowrap;overflow-wrap:normal;word-break:normal;font:400 clamp(17px,5vw,27px)/1.8 Cormorant,NotoKhmer,serif;transform-origin:center;transform:scale(var(--fit,1));color:var(--brown)}
+.personal #cover{gap:clamp(.65rem,1.95svh,1.6rem);padding-block:18.8svh 13.5svh}
+html[lang=km] .personal #cover .names{font-size:min(6.2vw,7.15svh)}
+html[lang=en] .personal #cover .names{font-size:min(7.6vw,9.7svh)}
+#cover .names>span,.pair>div span{max-width:76vw;white-space:normal;overflow-wrap:anywhere;text-wrap:balance}
+#cover .names>span{max-width:80vw}
+#cover .date{text-wrap:balance}
+.english-only time b{font-weight:inherit}
+@media(max-aspect-ratio:999/1000){
+ .personal #cover{padding:17svh 5vw 15svh;gap:clamp(.65rem,2.35svh,1.5rem)}
+ html[lang=km] .personal #cover .names{font-size:min(9.5vw,6.2svh)}
+ html[lang=en] .personal #cover .names{font-size:min(11.7vw,7.2svh)}
+ .salute{width:min(76vw,31rem);padding:1.05rem .8rem .57rem}
+ .salute span{background:#fff4e1}
+}
+@media(max-width:700px){#editSite{height:2.5rem;padding:0 .89rem;font-size:1rem}}
+@media(max-height:720px) and (max-aspect-ratio:999/1000){.personal #cover{gap:1.6svh;padding-block:16svh 13svh}.salute{margin-top:.75rem}}
+@media(max-height:540px) and (min-aspect-ratio:1/1){.personal #cover{gap:.45rem;padding-block:4.5rem 3.6rem}.salute b,html[lang=km] .salute b{font-size:1rem}.salute{gap:0}}
+

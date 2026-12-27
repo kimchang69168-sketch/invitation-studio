@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+PRODID:-//Tilong and Lyhoung//Wedding//EN
+BEGIN:VEVENT
+UID:20270117T100000Z-wedding@tilong-lyhoung-2027.vercel.app
+DTSTAMP:20261219T153000Z
+DTSTART:20270117T100000Z
+SUMMARY:Wedding of Chhun Tilong & Chheng Lyhoung
+LOCATION:Lymean Restaurant\, Serei Saophoan Municipality\,
+  Banteay MeanChey Province\, Cambodia
+DESCRIPTION:Sunday 17 January 2027 at 5:00 PM (Cambodia)\n
+ https://maps.app.goo.gl/asYBy8kW9y6xLMqG8
+URL:https://maps.app.goo.gl/asYBy8kW9y6xLMqG8
+END:VEVENT
+END:VCALENDAR

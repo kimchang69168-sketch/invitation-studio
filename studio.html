@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src blob:; img-src data: blob:; font-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://tilong-lyhoung-invites.vercel.app; object-src 'none'; base-uri 'none'">
+<title>Invitation Studio · Wedding poster</title>
+<link rel="icon" href="data:,">
+<style>
+/*FONTS*/
+:root{--ink:#272c28;--teal:#195345;--line:#e4e2da;--soft:#f6f5f0;--muted:#676e68;--gold:#a2753e;--panel:clamp(338px,28vw,413px);font:14px "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fffefa;color-scheme:light}
+*{box-sizing:border-box}
+body,h1,h2,p,fieldset{margin:0}
+body{display:grid;height:100vh;height:100dvh;grid-template-rows:auto 1fr}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select,input[type=color],input[type=range]{cursor:pointer}
+button{background:none;border:1px solid transparent;border-radius:8px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;font-size:13px;font-weight:600;white-space:nowrap}
+button:hover{background:#f0f1eb}button:disabled{opacity:.36;cursor:default}
+button:focus-visible,canvas:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #458c795c;outline-offset:2px}
+svg{display:block;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex:none}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;padding:0 25px;height:72px;gap:12px;background:#fffefa;border-bottom:1px solid var(--line);z-index:3}
+h1{display:flex;align-items:center;gap:12px;font:normal 29px/1 Cormorant,Georgia,serif;letter-spacing:-.5px;color:#183e33;white-space:nowrap}
+h1 svg{width:34px;height:36px;stroke-width:1.2;color:#aa7732}
+.spacer{flex:1}
+#saved{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px;margin-right:10px}
+#saved svg{width:15px;color:var(--teal)}
+.group{display:flex;align-items:center;gap:3px}
+.icon{width:34px;height:34px;padding:0}
+.divider{width:1px;height:22px;background:var(--line);margin:0 5px}
+.outline{border-color:#d3d6cd;background:#fffefa}
+.primary{color:white;background:var(--teal);border-color:var(--teal);padding-inline:17px}
+.primary:hover{background:#113d32}
+.menu{position:relative}
+#exports{position:absolute;right:0;top:calc(100% + 9px);width:228px;padding:6px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 35px #35372d22}
+#exports button{width:100%;justify-content:flex-start;height:49px;gap:11px}
+#exports small{font-weight:400;color:var(--muted);margin-left:auto}
+main{display:grid;min-height:0;grid-template-columns:var(--panel) 1fr}
+aside{background:#fffefa;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 24px;border-bottom:1px solid var(--line)}
+nav button{height:58px;border-radius:0;border:0;border-bottom:2px solid transparent;color:var(--muted);font-size:14px}
+nav button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+#fields{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cccfc6 transparent;min-height:0;flex:1}
+section{padding:20px 24px 24px;display:grid;gap:14px;border-bottom:1px solid var(--line)}
+h2{font-size:15px;font-weight:650;letter-spacing:-.18px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+label{font-size:13px;color:#535951;display:grid;gap:6px;font-weight:500}
+input:not([type=range],[type=checkbox],[type=color]),textarea,select{width:100%;background:#fffefa;border:1px solid #d9dcd3;min-width:0;border-radius:8px;padding:8px 11px;color:#272c28;font:16px/1.68 khmer,"Segoe UI",sans-serif;transition:border-color .15s}
+textarea{resize:vertical;min-height:60px;display:block}
+select{font:14px "Segoe UI",sans-serif;height:42px}
+input::placeholder,textarea::placeholder{font:14px "Segoe UI",sans-serif;color:#787f77}
+input:hover,textarea:hover,select:hover{border-color:#a3afa2}
+input:focus,textarea:focus,select:focus{border-color:var(--teal)!important}
+input[type=checkbox],input[type=range]{accent-color:var(--teal)}
+input[type=range]{width:100%;padding:0;margin:6px 0}
+.switch{display:flex;align-items:center;gap:7px;font-size:12px}
+.switch input{appearance:none;position:relative;width:31px;height:18px;border:0;border-radius:12px;margin:0;background:#bbbfb9;cursor:pointer}
+.switch input:checked{background:var(--teal)}
+.switch input:before{content:"";position:absolute;left:3px;top:3px;width:12px;height:12px;background:white;border-radius:50%;transition:transform .2s}
+.switch input:checked:before{transform:translateX(13px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair>*{min-width:0}
+.templates{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.templates button{display:flex;flex-direction:column;gap:6px;font-size:12px;min-width:0;padding:5px 5px 7px;height:auto;background:white;border:1px solid var(--line)}
+.templates button[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);color:var(--teal)}
+.templates img,.paper{width:100%;height:93px;border-radius:5px;background:#fcf1da;object-fit:cover;object-position:top center}
+.color{display:flex;align-items:center;gap:7px;font-weight:500}
+input[type=color]{width:42px;height:34px;padding:2px;border:1px solid #d5d5cb;border-radius:7px;background:white}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:4px}
+.hint,output{font-size:12px;color:var(--muted);line-height:1.5}
+.reset{margin:10px auto 18px;display:flex;font-weight:500;color:#696f65}
+#stage{display:grid;grid-template-rows:65px minmax(0,1fr) 55px;min-height:0;min-width:0;position:relative;background:radial-gradient(ellipse at center,#f7f6f0 0,#eeede6 92%)}
+#stageBar,#foot{display:flex;align-items:center;justify-content:center;gap:10px;padding-inline:18px}
+.segment{display:inline-flex;gap:2px;padding:3px;border-radius:10px;background:#e3e4dc;box-shadow:inset 0 0 0 1px #232e2410}
+.segment button{height:31px;padding-inline:14px;border-radius:7px;color:#565e54;font-size:12.5px}
+.segment button[aria-pressed=true]{background:#fffefa;color:#194738;box-shadow:0 1px 3px #1126151a}
+.segment svg{width:16px;height:16px}
+#viewport{min-height:0;min-width:0;position:relative;overflow:auto;scrollbar-width:thin}
+#frame{display:flex;align-items:center;justify-content:center;width:max-content;height:max-content;min-width:100%;min-height:100%;padding:10px 26px 16px}
+canvas{display:block;box-shadow:0 2px 6px #46361626,0 8px 22px #65503525;background:#fff9e8;max-width:none}
+#foot{justify-content:space-between;color:#686f66;font-size:12px;font-variant-numeric:tabular-nums;padding:0 23px 8px}
+#foot .icon{height:30px;width:30px}
+#foot svg{width:16px}
+#foot button:hover{background:#fff9}
+#fit{min-width:55px;font-size:12px}
+#alert{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;max-width:92vw;padding:12px 20px;border-radius:10px;background:#203e35;color:white;z-index:10;font-size:14px;box-shadow:0 3px 20px #0002}
+#notice{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);color:#7f411c;background:#fff9ed;border:1px solid #d6b588;padding:6px 12px;border-radius:6px;font-size:12px;width:max-content;max-width:90%}
+@media(max-width:900px){#saved{display:none}header{padding-inline:15px;gap:7px}#foot{padding-inline:12px}.divider{margin:0 2px}}
+@media(max-width:720px){
+header{height:57px;padding-inline:10px;gap:6px}
+h1{font-size:22px;gap:5px}h1 svg{width:25px}
+header .divider,#saveCopy span,#exportIcon{display:none}
+header button{height:34px;padding-inline:8px}.primary{padding:0 11px}
+header .icon{width:29px}
+main{grid-template-columns:1fr;grid-template-rows:46% 54%;overflow:hidden}
+#stage{grid-row:1;grid-template-rows:43px 1fr 29px;border-bottom:1px solid var(--line)}
+#frame{padding:3px 8px 7px}
+nav button{height:44px}section{padding:15px 18px 18px;gap:10px}aside{border:0}
+.segment button{height:26px}.segment{padding:2px}
+#foot{padding:0 12px;font-size:11px}
+#foot .icon{width:27px;height:27px}
+#alert{bottom:10px}#notice{bottom:30px}
+}
+@media(max-width:430px){h1{font-size:20px}h1 svg{display:none}header{gap:4px}.group{gap:0}.primary{gap:2px;padding-inline:8px}#saveCopy{width:32px;padding:0}#saveCopy svg{width:16px}}
+@media(max-width:350px){h1{font-size:17px}header .icon{width:24px}#export svg{display:none}}
+@media(max-height:520px) and (max-width:720px){body{height:760px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+nav{grid-template-columns:repeat(3,1fr);gap:3px;padding-inline:10px}
+nav button{padding-inline:4px;gap:5px;font-size:13px}
+#listShortcut{height:35px;background:#edf4ef;color:#195345;border:1px solid #c7dbcf}
+#listShortcut:hover,#dropzone:hover,#dropzone.dragging{background:#e4f0e8}
+#dropzone{white-space:normal;height:auto;padding:16px 6px;border:1px dashed #83a494;flex-direction:column;gap:4px;color:var(--teal);background:#f2f7f2;width:100%}
+#dropzone svg{width:26px;height:26px;margin-bottom:4px}
+#dropzone small{color:var(--muted);font-weight:400}
+#listFilename{font-size:13px;overflow-wrap:anywhere;min-width:0}
+#listError{color:#934523;font-size:13px;line-height:1.5}
+#listSettings,#listOptions,#downloads{display:grid;gap:12px;min-width:0}
+#listFields section,#listFields label{grid-template-columns:minmax(0,1fr);min-width:0}
+#listFields select{width:100%;max-width:100%;font:14px khmer,"Segoe UI",sans-serif}
+#listFields #startAt{height:42px;font:14px "Segoe UI",sans-serif}
+#namesBox{min-height:96px;white-space:pre;overflow:auto;overflow-wrap:normal;word-break:normal;font-size:16px;line-height:1.85}
+#namesBox,#guest,#who,#pubPerson{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#who,#who option,#pubPerson{white-space:nowrap;overflow-wrap:normal}
+#pubPerson{display:block;max-width:100%;overflow-x:auto;padding:3px 0;font:16px/1.8 khmer,"Segoe UI",sans-serif}
+#pubNamed{min-width:0}
+#listClear,#newlist{color:#83461e;padding:0 6px;height:30px}
+#batchSave{width:100%;height:44px}
+#previewSlot{display:grid;align-items:center;grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}
+#previewSlot select{padding:6px 5px}
+#previewSlot button{width:32px;padding:0;font:22px Georgia}
+#count{font-variant-numeric:tabular-nums;font-weight:600;color:var(--teal)}
+#downloads a{font-size:13px;color:var(--teal);font-weight:600;overflow-wrap:anywhere}
+#working{max-width:min(92vw,420px);width:100%;border:1px solid #d2d8cc;border-radius:15px;background:#fffefa;padding:25px;color:var(--ink);box-shadow:0 20px 60px #253b2e25}
+#working::backdrop{background:#15291961}
+#working h2{font-size:18px}
+#working p{font:15px/1.75 khmer,system-ui,sans-serif;overflow-wrap:anywhere;margin-top:14px}
+#working progress{width:100%;height:12px;margin:16px 0 18px;accent-color:var(--teal)}
+#listFields .pair{grid-template-columns:1.5fr 1fr}
+#webview{border:0;background:#fff6e1;position:fixed;inset:0;width:100%;height:100%;z-index:20}
+body:has(#webview:not([hidden])){overflow:hidden}
+#showWeb{background:#fff7e9;border:1px solid #d7b378;color:#723918}
+#showWeb:hover{background:#ffe8c3}
+@media(max-width:1030px){#saved{display:none}}
+@media(max-width:800px){header #saveCopy span{display:none}header .divider{display:none}}
+@media(max-width:530px){h1{font-size:0;gap:0}h1 svg{display:block;width:29px}#showWeb{padding:0 8px}}
+@media(max-width:360px){h1{display:none}}
+#sharePanel{background:#f5f8f3;border:1px solid #d4e1d7;border-radius:10px;padding:13px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#sharePanel h2{font-size:14px;color:#1b483b}
+#sharePanel a{color:var(--teal);font-size:13px;text-underline-offset:3px}
+#sharePanel input,#singleUrl{font:13px/1.5 "Segoe UI",sans-serif;padding:7px 9px;color:#43574e}
+#sharePanel .pair{grid-template-columns:1fr 1fr;gap:7px}
+#sharePanel button{padding:0 7px;font-size:12px}
+#sharePanel .hint{font-size:12px}
+#shareError,#singleWarn{color:#8d4021}
+#singleLinks{display:grid;gap:7px;grid-template-columns:minmax(0,1fr)}
+#singleLinks a{color:var(--teal);font-size:13px}
+#publishDialog{color:var(--ink);border:1px solid #d5ded6;border-radius:18px;padding:24px;background:#fffefa;width:min(480px,94vw);max-height:90dvh;overflow:auto;box-shadow:0 20px 75px #132d2638}
+#publishDialog::backdrop{background:#112b2466}
+#publishDialog h2{font:600 26px/1.1 Cormorant,Georgia,serif;color:#19463a}
+#publishDialog p{font-size:13px;line-height:1.55;margin:12px 0;color:#535951}
+#pubClose{font:26px Georgia;color:#64726a}
+#pubCard{background:#fff7e9;border:1px solid #e9d6b4;color:#794318;text-align:center;padding:14px;border-radius:10px;font:16px/1.8 khmer,Georgia,serif;overflow-wrap:anywhere}
+#pubCard small{display:block;font:13px/1.8 khmer,Georgia,serif}
+#pubConfirm{width:100%;height:44px}
+#publishDialog #pubError{color:#8d3215}
+#publishDialog #pubResult{background:#eef7ee;padding:14px;border:1px solid #ccdece;border-radius:12px;margin-top:12px;color:var(--teal);display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#publishDialog input{background:white;font:13px/1.6 "Segoe UI",sans-serif;padding:8px}
+#publishDialog a{color:var(--teal);font-size:13px;text-underline-offset:3px}
+#pubHistory{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:13px}
+#pubHistory summary{cursor:pointer;font-weight:600;color:var(--teal)}
+#pubHistory .row{margin-top:10px}
+#pubHistory a{overflow-wrap:anywhere;font:14px/1.5 khmer,system-ui}
+#pubHistory small{display:block;color:var(--muted)}
+#pubHistory button{height:30px}
+#publish{background:#195345;color:white}
+#publish:hover{background:#123d32}
+@media(max-width:1160px){#saved{display:none}}
+@media(max-width:960px){.pubLong,#saveCopy span{display:none}header{gap:6px;padding:0 10px}}
+@media(max-width:750px){h1{font-size:0;gap:0}h1 svg{display:block}header .divider{display:none}}
+@media(max-width:470px){h1{display:none}header button{padding-inline:6px}#export svg{display:none}header .group{gap:0}}
+@media(max-width:363px){header .group{display:none}header{justify-content:space-between}header .spacer{display:none}#publishDialog{padding:16px}#publishDialog h2{font-size:23px}}
+/*LETTERSTYLE*/
+</style>
+</head>
+<body>
+<header>
+<h1><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 29C8 20 13 9 18 4c5 5 10 16 0 25ZM18 29C7 28 4 18 4 11q6 0 9 4m5 14c11-1 14-11 14-18q-6 0-9 4M6 23H2c4 7 10 10 16 6 6 4 12 1 16-6h-4M18 29V15"/></svg>Invitation Studio</h1>
+<div class="spacer"></div><span id="saved" role="status"></span>
+<div class="group"><button id="undo" class="icon" title="Undo" aria-label="Undo" data-icon="undo"></button><button id="redo" class="icon" title="Redo" aria-label="Redo" data-icon="redo"></button></div>
+<span class="divider"></span><button id="saveCopy" class="outline" title="Download an editable HTML copy" aria-label="Save editable copy" data-icon="save"><span>Save a copy</span></button>
+<button id="showWeb" title="Open the interactive wedding invitation">Preview</button>
+<button id="publish" title="Publish as New Website" aria-label="Publish as New Website">Publish<span class="pubLong">as New Website</span></button>
+<div class="menu"><button id="export" class="primary" aria-expanded="false" aria-controls="exports" disabled>Export <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="exports" hidden><button id="webExport" data-icon="file">Guest website<small>HTML</small></button><button id="png" data-icon="photo">Save PNG<small>Image</small></button><button id="pdf" data-icon="file">Save PDF<small>Print</small></button></div></div>
+</header>
+<main>
+<aside>
+<nav aria-label="Editing tools"><button aria-pressed="true" id="contentTab" data-icon="text">Text</button><button id="letterTab" aria-pressed="false" data-icon="file">Letter</button><button id="styleTab" aria-pressed="false" data-icon="palette">Design</button><button id="listTab" aria-pressed="false" data-icon="people">Guests</button></nav>
+<div id="fields">
+<div id="letterFields" hidden>
+<div id="letterTop">
+<div class="segment" id="letterMode"><button data-part="cover">Cover</button><button data-part="invitation">Letter</button><button data-part="map">Map</button><button data-part="theme">Theme</button></div>
+<div class="row" id="localeRow"><span>Editing language</span><div class="segment"><button data-locale="km" lang="km">ខ្មែរ</button><button data-locale="en">English</button></div></div>
+</div>
+<div id="letterForm"></div>
+</div>
+<div id="contentFields">
+<button class="shortcut" id="letterShortcut" data-icon="file">Edit letter, map &amp; website theme</button>
+<section>
+<div class="row"><h2><label for="guest" style="font:inherit;color:inherit">Guest name</label></h2><label class="switch"><input type="checkbox" id="showGuest" data-key="showGuest">Show box</label></div>
+<input id="guest" data-key="guest" placeholder="Enter a name in Khmer or English" maxlength="140" autocomplete="off" spellcheck="false">
+<div id="singleLinks" hidden><input aria-label="Guest website link" id="singleUrl" readonly>
+<div class="row"><button id="singleCopy" class="primary">Copy link</button><a id="singleOpen" target="_blank" rel="noopener noreferrer">Open link ↗</a></div>
+<p class="hint" id="singleWarn" hidden></p></div>
+<button id="listShortcut" data-icon="sheet">Import guests from Excel</button>
+<label>Invitation label<input data-key="label" maxlength="90"></label>
+</section>
+<section>
+<h2>Wedding details</h2>
+<label>Poster wording<select data-key="wording"><option value="full">Full Khmer reception details</option><option value="short">Short date like the website</option></select></label>
+<label>Heading<input data-key="title" maxlength="120"></label>
+<div class="pair"><label>Groom<input data-key="first" maxlength="100"></label><label>Bride<input data-key="second" maxlength="100"></label></div>
+</section>
+<section>
+<h2>Reception</h2>
+<label>Introduction<input data-key="intro" maxlength="120"></label>
+<label>Day and lunar date<textarea rows="2" data-key="lunar" maxlength="200"></textarea></label>
+<label>Date prefix<input data-key="prefix" maxlength="65"></label>
+<label>Wedding date<input data-key="date" maxlength="90"></label>
+<label>Time<input data-key="time" maxlength="90"></label>
+<label>Venue introduction<input data-key="at" maxlength="100"></label>
+<label>Venue name<input data-key="venue" maxlength="120"></label>
+<label>City and province<textarea rows="2" data-key="location" maxlength="200"></textarea></label>
+<label>Map note<input data-key="note" maxlength="100"></label>
+<label>Closing<input data-key="thanks" maxlength="100"></label>
+</section>
+<section>
+<h2>Website</h2>
+<p class="hint">Use the Letter tab for all pages and both languages. Calendar times are local to Cambodia.</p>
+<label>Calendar date and time<input type="datetime-local" data-key="when"></label>
+<div class="pair"><label>Groom in English<input data-key="enGroom" maxlength="100"></label><label>Bride in English<input data-key="enBride" maxlength="100"></label></div>
+<label>English venue<input data-key="enPlace" maxlength="120"></label>
+<label>English city<input data-key="enCity" maxlength="140"></label>
+<label>English province<input data-key="enProvince" maxlength="140"></label>
+<label>Google Maps link<input type="url" data-key="mapUrl" maxlength="900"></label>
+<label>Khmer invitation<textarea data-key="kmInvite" rows="4"></textarea></label>
+<label>English invitation<textarea data-key="enInvite" rows="4"></textarea></label>
+<label>Khmer thank-you<textarea data-key="kmMessage" rows="4"></textarea></label>
+<label>English thank-you<textarea data-key="enMessage" rows="4"></textarea></label>
+</section>
+</div>
+<div id="styleFields" hidden><button class="shortcut" id="themeShortcut" data-icon="palette">Change website theme</button>
+<section><h2>Poster background</h2>
+<div class="templates"><button data-bg="0"><img id="thumb0" alt="">Floral</button><button data-bg="1"><img id="thumb1" alt="">Illustrated</button><button data-bg="2"><span class="paper"></span>Plain</button></div>
+<button id="upload" data-icon="photo" class="outline">Choose an image</button>
+<input hidden type="file" accept="image/png,image/jpeg,image/webp" id="file">
+<label id="washGroup" hidden>Lighten background<input type="range" min="0" max="100" data-key="wash"></label>
+<p id="uploadHint" class="hint">Choose a JPG, PNG or WebP from your device.</p>
+</section>
+<section><h2>Typography</h2>
+<label>Names and heading<select data-key="display"><option value="moul">Moul · Khmer display</option><option value="khmer">Noto Serif Khmer</option><option value="serif">Cormorant Garamond</option><option value="grace">Great Vibes</option></select></label>
+<label>Guest name<select data-key="guestFont"><option value="khmer">Noto Serif Khmer</option><option value="moul">Moul · Khmer display</option><option value="serif">Cormorant Garamond</option><option value="grace">Great Vibes</option></select></label>
+<label>Reception text<select data-key="bodyFont"><option value="khmer">Noto Serif Khmer</option><option value="moul">Moul · Khmer display</option><option value="serif">Cormorant Garamond</option></select></label>
+<label><span class="row">Couple’s names<output id="sizeOut"></output></span><input data-key="size" type="range" min="65" max="110"></label>
+<label><span class="row">Guest name<output id="guestSizeOut"></output></span><input data-key="guestSize" type="range" min="65" max="120"></label>
+<label><span class="row">Reception text<output id="bodySizeOut"></output></span><input data-key="bodySize" type="range" min="75" max="112"></label>
+</section>
+<section><h2>Colors</h2>
+<div class="pair"><label class="color"><input type="color" data-key="names">Names</label><label class="color"><input type="color" data-key="ink">Text</label><label class="color"><input type="color" data-key="gold">Accents</label><label class="color"><input type="color" data-key="paper">Paper</label></div>
+<p class="hint">Paper color applies to the plain background and guest label.</p>
+</section>
+</div>
+<div id="listFields" hidden>
+<section>
+<div class="row"><h2>Guest list</h2><button id="listClear" hidden>Clear list</button></div>
+<button id="dropzone" data-icon="sheet"><span>Choose or drop an Excel file</span><small>.xlsx · .xlsm · .csv · .tsv</small></button>
+<input type="file" id="listFile" hidden accept=".xlsx,.xlsm,.csv,.tsv,.xls">
+<div class="row" id="listSource" hidden><strong id="listFilename"></strong><button id="newlist">Replace</button></div>
+<p id="listError" hidden role="alert"></p>
+<div id="listSettings" hidden>
+<label id="sheetSelector">Worksheet<select id="sheetList"></select></label>
+<div id="listOptions">
+<div class="pair"><label>Name column<select id="colList"></select></label><label>First guest row<input id="startAt" type="number" min="1" step="1" value="1"></label></div>
+<p class="hint" id="rowInfo"></p>
+</div>
+</div>
+<label><span class="row"><span>One name per line</span><span id="count" aria-live="polite"></span></span><textarea id="namesBox" wrap="off" rows="4" spellcheck="false" autocomplete="off" placeholder="Or paste a column of guest names here"></textarea></label>
+<p id="duplicateInfo" hidden class="hint"></p>
+<div id="sharePanel" hidden>
+<div class="row"><h2>Guest links</h2><a id="openLink" href="#" target="_blank" rel="noopener noreferrer">Open link ↗</a></div>
+<div id="previewGroup" hidden><label for="who">Choose a guest</label><div id="previewSlot"><button id="prevGuest" class="outline" aria-label="Previous guest">‹</button><select id="who"></select><button id="nextGuest" class="outline" aria-label="Next guest">›</button></div></div>
+<input aria-label="Selected guest link" id="guestUrl" readonly>
+<div class="pair"><button class="primary" id="copyGuest">Copy link</button><button class="outline" id="getCsv">All links · CSV</button></div>
+<p class="hint" id="shareError" role="alert" hidden></p>
+<p class="hint">Each link shows one guest’s name to anyone who opens it. Keep the full list private.</p>
+</div>
+</section>
+<section>
+<label>File for each guest<select id="batchFormat"><option value="html">Interactive website · HTML</option><option value="jpg">JPG · Smaller files</option><option value="png">PNG · Lossless</option><option value="pdf">PDF · Print</option></select></label>
+<button class="primary" id="batchSave" disabled data-icon="save">Download posters as ZIP</button>
+<p class="hint" id="batchHint">Each guest gets a separate invitation. Choose Website above to preview the selected guest’s cover.</p>
+<div id="downloads" hidden aria-live="polite"></div>
+<p class="hint">Your list stays in this tab. Keep your Excel file to import it again later.</p>
+</section>
+</div>
+<button class="reset" id="reset" data-icon="undo">Restore original invitation</button>
+</div>
+</aside>
+<div id="letterStage" hidden>
+<div class="row" id="letterBar"><div class="segment" id="previewPages"><button data-see="cover">Cover</button><button data-see="invitation">Letter</button><button data-see="map">Map</button></div>
+<div class="segment"><button id="phoneSize" aria-pressed="true" data-icon="portrait" aria-label="Phone preview" title="Phone preview"></button><button id="wideSize" aria-pressed="false" data-icon="wide" aria-label="Desktop preview" title="Desktop preview"></button></div></div>
+<div id="letterSpace"><iframe id="liveLetter" title="Live invitation preview" hidden></iframe></div>
+<div id="letterFoot"><span>Live preview</span><button id="fullLetter">Full screen ↗</button></div>
+</div>
+<div id="stage">
+<div id="stageBar"><div class="segment" role="group" aria-label="Orientation"><button data-layout="0" data-icon="portrait">Portrait</button><button data-layout="1" data-icon="wide">Landscape</button></div></div>
+<div id="viewport"><div id="frame"><canvas id="poster" aria-label="Wedding poster preview"></canvas></div></div>
+<div id="foot"><span id="resolution"></span><div class="group"><button class="icon" id="minus" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button><button id="fit" title="Fit preview">Fit</button><button class="icon" id="plus" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button></div></div>
+<div id="notice" hidden></div>
+</div>
+</main>
+<div role="status" id="alert" hidden></div>
+<dialog id="publishDialog" aria-labelledby="pubHeading">
+<div class="row"><h2 id="pubHeading">Publish as New Website</h2><button class="icon" id="pubClose" aria-label="Close">×</button></div>
+<p>Publish your wording, map and website theme. Anyone with the new link can view them. Earlier websites stay unchanged.</p>
+<div id="pubCard"><strong id="pubPair"></strong><small id="pubWhen"></small></div>
+<p>Uploaded website images will be visible to guests. Your Excel list stays on this device. Add names to the new link under <strong>Guests</strong>.</p>
+<button id="pubConfirm" class="primary">Publish new website</button>
+<p id="pubError" role="alert" hidden></p>
+<div id="pubResult" hidden role="status">
+<div class="row"><strong>Your website is live</strong><a id="pubOpen" target="_blank" rel="noopener noreferrer">Open website ↗</a></div>
+<input id="pubURL" aria-label="Published website" readonly>
+<div class="row"><button class="primary" id="pubCopy">Copy link</button><button class="outline" id="pubGuests">Guest links</button></div>
+<div id="pubNamed" hidden><a id="pubPerson" target="_blank" rel="noopener noreferrer">Open personalized invitation ↗</a><button id="pubPlain" class="outline" style="margin-top:9px">Copy without a name</button></div>
+</div>
+<details id="pubHistory" hidden><summary>Recent websites on this device</summary><div id="pubList"></div></details>
+<p>Keep this editor and editable copies private. They can publish websites. Share only the invitation links or guest exports.</p>
+</dialog>
+<dialog id="working" aria-labelledby="workingTitle"><h2 id="workingTitle">Creating guest posters</h2><p id="progressName"></p><progress value="0" max="1" id="progress"></progress><div class="row"><span id="progressText" role="status"></span><button class="outline" id="stop">Cancel</button></div></dialog>
+<!--FONT-LICENSES-->
+<iframe hidden id="webview" title="Wedding invitation"></iframe>
+<script id="initial" type="application/json">{}</script>
+<script>/*WEBBASE*/
+/*LOGIC*/
+/*GUESTS*/
+/*WEBLOGIC*/
+/*SHARE*/</script>
+</body></html>
